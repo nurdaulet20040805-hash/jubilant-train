@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мотоциклдік жарақат сараптамасы — 20 сұрақтық тест және кері байланыс</title>
+<style>
+  :root {
+    --navy: #0f2747;
+    --blue: #1c4e80;
+    --teal: #008080;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e232d;
+    --muted: #5a6473;
+    --border: #d4deea;
+    --ok-bg: #e8f6ee;
+    --ok-border: #1e8e5a;
+    --err-bg: #fdecec;
+    --err-border: #c92a2a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 20px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(15, 39, 71, 0.12);
+  }
+  .header .tag {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8ee3e3;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: 23px;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 14px;
+    color: #dbe6f5;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(15, 39, 71, 0.05);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0 20px;
+  }
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fbfcfe;
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.12);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--blue); }
+  .btn-teal {
+    background: var(--teal);
+    color: #fff;
+  }
+  .btn-teal:hover { background: #006666; }
+  .btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: #f0f4f9; }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .progress-wrap {
+    margin-bottom: 16px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--blue));
+    transition: width 0.25s ease;
+  }
+  .q-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    font-size: 14.5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: #f4f8fc;
+  }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: #125c39;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: #8f1d1d;
+  }
+  .explanation {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f0f6fa;
+    border-left: 4px solid var(--teal);
+    font-size: 14px;
+    display: none;
+  }
+  .explanation strong { color: var(--navy); }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .score-box {
+    text-align: center;
+    padding: 20px;
+    background: #f4f8fc;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .score-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .rating-row {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 16px;
+    flex-wrap: wrap;
+  }
+  .rate-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rate-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: #fafbfd;
+  }
+  .badge-ok {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--ok-bg);
+    color: #125c39;
+  }
+  .badge-err {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--err-bg);
+    color: #8f1d1d;
+  }
+  .hidden { display: none; }
+  .copy-msg {
+    font-size: 13px;
+    color: var(--ok-border);
+    font-weight: 600;
+    margin-left: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">Сот медицинасы • Интерактивті тест және кері байланыс</div>
+    <h1>Сот-медициналық мотоциклдік жарақат сараптамасы</h1>
+    <p>20 сұрақтық білім тексеру тесті, сараптамалық түсіндірмелер және сабақ соңындағы кері байланыс модулі</p>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="card">
+    <h2 style="color: var(--navy); margin-bottom: 8px;">Тестке кіріспе</h2>
+    <p style="color: var(--muted); font-size: 14.5px;">
+      Бұл модуль мотоциклдік жарақаттың биомеханикасын, анатомиялық ерекшеліктерін, өлім себептерін,
+      мәйітке сот-медициналық сараптама жүргізу тәртібін және сарапшы құзыретін бекітуге арналған.
+    </p>
+    <div class="form-grid">
+      <div>
+        <label for="student-name">Студенттің аты-жөні</label>
+        <input type="text" id="student-name" placeholder="Мысалы: Нұрдәулет Әбдірасіл">
+      </div>
+      <div>
+        <label for="student-group">Тобы / Курсы</label>
+        <input type="text" id="student-group" placeholder="Мысалы: ЖМ-402">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()">Тестті бастау (20 сұрақ)</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-counter">Сұрақ 1 / 20</span>
+        <span id="live-score">Дұрыс жауап: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="q-text" class="q-title"></div>
+    <div id="options-box" class="options"></div>
+    <div id="explanation-box" class="explanation"></div>
+
+    <div class="nav-row">
+      <button id="prev-btn" class="btn btn-outline" onclick="prevQuestion()">← Алдыңғы</button>
+      <button id="next-btn" class="btn btn-teal" onclick="nextQuestion()" disabled>Келесі сұрақ →</button>
+    </div>
+  </div>
+
+  <!-- RESULT & FEEDBACK SCREEN -->
+  <div id="result-screen" class="hidden">
+    <div class="card">
+      <h2 style="color: var(--navy); margin-bottom: 14px;">Тест қорытындысы</h2>
+      <div class="score-box">
+        <div id="score-display" class="score-num">0 / 20</div>
+        <div id="percent-display" style="font-size: 16px; font-weight: 700; color: var(--teal); margin-top: 4px;"></div>
+        <div id="grade-display" style="font-size: 14px; color: var(--muted); margin-top: 6px;"></div>
+      </div>
+
+      <h3 style="color: var(--navy); margin-bottom: 8px;">Кері байланыс және рефлексия</h3>
+      <label>Тақырыпты түсіну деңгейіңізді бағалаңыз (1 — төмен, 5 — өте жақсы):</label>
+      <div class="rating-row" id="rating-row">
+        <button type="button" class="rate-btn" onclick="setRating(1)">1</button>
+        <button type="button" class="rate-btn" onclick="setRating(2)">2</button>
+        <button type="button" class="rate-btn" onclick="setRating(3)">3</button>
+        <button type="button" class="rate-btn" onclick="setRating(4)">4</button>
+        <button type="button" class="rate-btn" onclick="setRating(5)">5</button>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <label for="fb-clear">Ең түсінікті болған бөлім:</label>
+        <input type="text" id="fb-clear" placeholder="Мысалы: Бас-ми жарақаттары және гемоторакс/пневмоторакс">
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label for="fb-hard">Қиындық тудырған немесе қосымша пысықтауды қажет ететін сұрақ:</label>
+        <input type="text" id="fb-hard" placeholder="Мысалы: Мойын артерияларының диссекциясы және себеп-салдарлық байланыс">
+      </div>
+      <div style="margin-bottom: 16px;">
+        <label for="fb-note">Қысқаша пікір / ұсыныс:</label>
+        <textarea id="fb-note" rows="3" placeholder="Сабақ пен тест бойынша қысқаша кері байланысыңыз..."></textarea>
+      </div>
+
+      <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <button class="btn btn-teal" onclick="copyReport()">Есеп пен кері байланысты көшіру</button>
+        <button class="btn btn-outline" onclick="restartQuiz()">Тестті қайта тапсыру</button>
+        <span id="copy-status" class="copy-msg"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="color: var(--navy); margin-bottom: 12px;">Сұрақтарға толық шолу</h3>
+      <div id="review-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "1. Мотоциклдік жарақатта (мотоциклетная травма) өлім қаупінің жоғары болуының негізгі биомеханикалық алғышарты қандай?",
+    opts: [
+      "Жүргізуші мен жолаушының автомобиль кузовымен, қауіпсіздік белдігімен және қауіпсіздік жастықшаларымен қорғалмауы",
+      "Мотоциклдің тек тікелей соққы кезінде ғана қозғалып, құлау кезеңінің болмауы",
+      "Жарақаттардың әрдайым бір ғана анатомиялық аймақпен шектелуі",
+      "Мотоциклде инерциялық үдеу мен тежелу күштерінің әсер етпеуі"
+    ],
+    ans: 0,
+    exp: "Мотоциклшілерде кузовтық қорғаныстың болмауы соқтығысудан кейін лақтырылуға, құлауға, сырғанауға және көптеген аймақты қамтитын политравмаға әкеледі."
+  },
+  {
+    q: "2. Үдеу және тежелу жарақаты (травма ускорения-торможения) қандай механизммен пайда болады?",
+    opts: [
+      "Терінің асфальтпен баяу үйкелуінен",
+      "Жылдамдық векторының күрт өзгеруі кезінде инерциямен ішкі ағзалар, ми және тамырлардың салыстырмалы ығысуы мен созылуынан",
+      "Тек мәйітті тасымалдау барысындағы механикалық әсерден",
+      "Тек қолдың сүйектік тірегінен"
+    ],
+    ans: 1,
+    exp: "Күрт тежелу немесе үдеу кезінде тығыздығы мен бекітілу дәрежесі әртүрлі құрылымдар инерциямен әртүрлі қозғалып, көпіршік веналар, аксондар немесе қолқа жыртылуы мүмкін."
+  },
+  {
+    q: "3. Жүргізушінің асфальт жамылғысымен инерциямен сырғанауына (трение / скольжение) қандай морфологиялық белгі тән?",
+    opts: [
+      "Тек терең миішілік гематома",
+      "Параллель бағытталған жолақты сырылулар және эпидермис/мата бөлшектерінің сырғанау бағытына қарама-қарсы ығысуы",
+      "Өкпе артериясының тромбоэмболиясы",
+      "Терінің мүлде зақымдалмауы"
+    ],
+    ans: 1,
+    exp: "Сырғанау (үйкеліс) кезінде жолақты сырылулар түзіледі, ал киім мен терідегі іздер сырғанау бағытын бағдарлауға көмектеседі; алайда бір сырылу бойынша жылдамдықты дәл есептеу мүмкін емес."
+  },
+  {
+    q: "4. Жанама жарақатқа (непрямая травма) қай мысал сәйкес келеді?",
+    opts: [
+      "Тізеге немесе табанға түскен күштің сүйек осі арқылы жамбас сақинасына беріліп, сыну тудыруы",
+      "Бас терісінің дәл соққы түскен жерінде қанталауы",
+      "Киімнің асфальтта үйкеліп жыртылуы",
+      "Өлімнен кейін мәйіттің салқындауы"
+    ],
+    ans: 0,
+    exp: "Жанама жарақатта механикалық күш дененің бір бөлігіне түсіп, сүйек осі немесе байламдар арқылы басқа аймаққа беріледі."
+  },
+  {
+    q: "5. Сот-медициналық тәжірибеде жүргізуші мен жолаушыны ажыратуға қатысты қандай қағида дұрыс?",
+    opts: [
+      "Тек бір жарақаттың пішініне қарап жүргізуші мен жолаушыны әрқашан 100% нақты ажыратуға болады",
+      "Жарақат морфологиясын киімдегі іздермен, шлеммен және оқиға орны мен техникалық деректермен кешенді салыстыру қажет",
+      "Жолаушыда бас-ми жарақаты ешқашан кездеспейді",
+      "Жүргізушіде тек қол-аяқ жарақаттары ғана болады"
+    ],
+    ans: 1,
+    exp: "Тек жарақаттарға қарап жүргізуші мен жолаушыны әрдайым ажырату мүмкін емес — кешенді сараптамалық және оқиға орнындағы деректер талап етіледі."
+  },
+  {
+    q: "6. Эпидуралдық қан құйылу (эпидуральная гематома) анатомиялық жағынан қай жерде орналасады?",
+    opts: [
+      "Ми қарыншаларының ішінде",
+      "Бассүйек сүйегі мен қатты ми қабығы (dura mater) арасында",
+      "Торлы және жұмсақ ми қабықтар арасында",
+      "Жұлынның жұмсақ қабығы астында"
+    ],
+    ans: 1,
+    exp: "Эпидуралдық гематома көбіне бассүйек сүйегі мен қатты ми қабығы арасында, ортаңғы ми қабық артериясы зақымданғанда қалыптасады."
+  },
+  {
+    q: "7. Субдуралдық қан құйылу (субдуральная гематома) көбіне қандай тамырлардың жыртылуымен байланысты?",
+    opts: [
+      "Қатты және торлы қабықтар аралығындағы көпіршік веналардың (мостиковые вены) үзілуімен",
+      "Тек төменгі жақ артериясының жыртылуымен",
+      "Қабырғааралық веналардың зақымдануымен",
+      "Сан венасының варикозды кеңеюімен"
+    ],
+    ans: 0,
+    exp: "Үдеу-тежелу кезінде мидың бассүйек ішіндегі ығысуы көпіршік веналардың созылып үзілуіне және субдуралдық қан құйылуға әкелуі мүмкін."
+  },
+  {
+    q: "8. Диффузды аксональды зақымның (ДАП) негізгі патогенездік мәні неде?",
+    opts: [
+      "Тек тері эпидермисінің сыдырылуында",
+      "Үдеу-тежелу және ротациялық күштерден мидың ақ затындағы аксондардың зақымдануы мен үзілуінде",
+      "Тек бұғана сүйегінің сынуында",
+      "Тек өлімнен кейінгі мәйіт сіресуінде"
+    ],
+    ans: 1,
+    exp: "ДАП жоғары энергиялы үдеу-тежелу және айналу күштері кезінде аксондардың зақымдануымен сипатталады және ауыр неврологиялық тапшылық пен өлімге әкелуі мүмкін."
+  },
+  {
+    q: "9. Ми дислокациясы мен сыналануы (вклинение) қандай өмірлік қауіпті жағдайға әкеледі?",
+    opts: [
+      "Ми бағанының қысылуына және өмірлік маңызды тыныс пен жүрек-қантамыр орталықтарының бұзылуына",
+      "Тек тырнақтың түсуіне",
+      "Мәйіт дақтарының жоғалуына",
+      "Тек есту жітілігінің уақытша төмендеуіне"
+    ],
+    ans: 0,
+    exp: "Ми ісінуі мен гематомалар бассүйекішілік қысымды арттырып, ми бағанының дислокациясы мен сыналануына, соның салдарынан тыныс пен қан айналымының тоқтауына әкелуі мүмкін."
+  },
+  {
+    q: "10. ДДСҰ (WHO) деректеріне сәйкес мотоциклдік шлемді қолданудың сот-медициналық және профилактикалық маңызы қандай?",
+    opts: [
+      "Шлем бас-ми жарақаттары мен өлім қаупін едәуір азайтады, бірақ барлық жарақаттан 100% қорғамайды",
+      "Шлем өлім қаупін арттырады және сараптамада ескерілмейді",
+      "Шлем мойын омыртқасы мен ішкі ағза жарақаттарын толық болдырмайды",
+      "Шлемнің зақымдануын зерттеудің сараптамалық мәні жоқ"
+    ],
+    ans: 0,
+    exp: "ДДСҰ мәліметінше шлем бас жарақаты мен өлім қаупін айтарлықтай төмендетеді, дегенмен жоғары энергиялы соққыларда бас және мойын/ішкі жарақаттар сақталуы мүмкін."
+  },
+  {
+    q: "11. Бет сүйектері мен ауыз қуысы жарақаттары кезінде қандай жедел асқыну дамуы мүмкін?",
+    opts: [
+      "Қанның тыныс жолдарына түсуі (аспирация) және тыныс өтімділігінің бұзылуы",
+      "Өлімнен кейінгі шірудің тоқтауы",
+      "Тек оң жақ білектің ұзаруы",
+      "Мәйіттің лезде сіресуі"
+    ],
+    ans: 0,
+    exp: "Бет, мұрын, жақ және ауыз қуысы жарақаттарында қан мен сілекейдің тыныс жолдарына аспирациясы немесе ісіну тыныс алуды ауырлатады."
+  },
+  {
+    q: "12. Мойын қан тамырларының (ұйқы немесе омыртқа артериялары) диссекциясы кезінде қандай ерекшелік байқалуы мүмкін?",
+    opts: [
+      "Мойын терісінде айқын сыртқы жарақат болмауы мүмкін, сондықтан арнайы зерттеу қажет",
+      "Әрдайым тек ашық жарамен бірге жүреді",
+      "Тек өлімнен кейін 10 тәуліктен соң пайда болады",
+      "Секция кезінде мойынды қарауды қажет етпейді"
+    ],
+    ans: 0,
+    exp: "Тамыр диссекциясы кезінде сыртқы белгілер аз немесе мүлде болмауы мүмкін; нақты анықтау үшін арнайы секциялық тексеру, бейнелеу (КТ/рентген) және гистология маңызды."
+  },
+  {
+    q: "13. Гемоторакс пен пневмоторакс кезінде тыныс және қан айналымы қалай бұзылады?",
+    opts: [
+      "Плевра қуысына қан немесе ауа жиналып, өкпені қысады, газалмасуды және көкірекорта/жүрек қызметін бұзады",
+      "Тек құрсақ қуысында сұйықтық азаяды",
+      "Бассүйек сүйектерінің тығыздығы артады",
+      "Тек мәйіт дақтарының түсі өзгереді"
+    ],
+    ans: 0,
+    exp: "Плевра қуысындағы қан (гемоторакс) немесе ауа (пневмоторакс) өкпенің коллапсына, тыныс жеткіліксіздігіне және жүрек-қантамыр бұзылыстарына әкеледі."
+  },
+  {
+    q: "14. Іш қуысы ағзалары (бауыр, көкбауыр, бүйрек, ішек, шажырқай) жарақаттанғанда қандай сараптамалық ерекшелік ескеріледі?",
+    opts: [
+      "Ішкі ағзалардың ауыр жыртылуы мен ішкі қан кету құрсақ қабырғасы терісінде сыртқы іздер аз немесе жоқ кезде де болуы мүмкін",
+      "Ішкі қан кету тек теріде үлкен жара болғанда ғана кездеседі",
+      "Бауыр мен көкбауыр тек тікелей сығылудан ғана зақымданады",
+      "Іш қуысын ашпай-ақ қан жоғалту көлемін дәл өлшеуге болады"
+    ],
+    ans: 0,
+    exp: "Сыртқы зақымдардың аздығы ішкі жарақаттың жоқтығын білдірмейді; ішкі ағзалар мен қуыстарды мұқият зерттеу және қан көлемін бағалау қажет."
+  },
+  {
+    q: "15. Жамбас сақинасы мен сан сүйегінің сынуы қандай қауіппен байланысты?",
+    opts: [
+      "Елеулі ішкі/тін ішілік қан кету, жарақаттық шок, тамыр-жүйке зақымдануы және май эмболиясы қаупімен",
+      "Тек қысқа мерзімді жергілікті қызарумен",
+      "Тек өлімнен кейін ғана пайда болуымен",
+      "Қозғалыс функциясына еш әсер етпеуімен"
+    ],
+    ans: 0,
+    exp: "Жамбас және ірі түтікшелі сүйектердің сынуы айтарлықтай қан жоғалтуға, шокқа, жүйке/тамыр зақымдануына және май эмболиясына әкелуі мүмкін."
+  },
+  {
+    q: "16. Жарақаттың өмір кезінде (прижизненность) пайда болғанын анықтауда қандай қағида сақталуы тиіс?",
+    opts: [
+      "Бір ғана белгіге сүйенбей, тіндерге қан сіңуін, қабыну/жасушалық реакцияны, ағзалық/зертханалық белгілерді және гистологияны кешенді бағалау керек",
+      "Тек сырылудың түсіне қарап шешім қабылдау жеткілікті",
+      "Өлімнен кейінгі жарақаттарда әрдайым айқын лейкоцитарлық вал болады",
+      "Гистологиялық зерттеу өмірлік белгілерді анықтауда қолданылмайды"
+    ],
+    ans: 0,
+    exp: "Жарақаттан кейін өте қысқа уақытта өлім болса, қабыну реакциясы дамып үлгермеуі мүмкін, сондықтан бір белгімен шектелмей кешенді талдау жасалады."
+  },
+  {
+    q: "17. Жарақаттан кейінгі кеш асқынулар (мысалы, пневмония, инфекциялық асқынулар, тромбоэмболия, көп ағзалық жеткіліксіздік) кезінде не анықталады?",
+    opts: [
+      "Бастапқы жарақат пен өлім арасындағы себеп-салдарлық байланыс клиникалық, зертханалық және секциялық-гистологиялық деректерді салыстыру арқылы бағаланады",
+      "Жарақаттан бірнеше күн өтсе, себеп-салдарлық байланыс автоматты түрде жоққа шығарылады",
+      "Асқынулар тек сыртқы қараумен ғана дәлелденеді",
+      "Ауруханадағы ем құжаттары сараптамаға қажет емес"
+    ],
+    ans: 0,
+    exp: "Кеш асқынулар кезінде бастапқы жарақаттың асқынуды тудыру тізбегі медициналық құжаттар мен аутопсия/гистология нәтижелері негізінде дәлелденеді."
+  },
+  {
+    q: "18. Токсикологиялық зерттеуде алкоголь немесе есірткі заттарының анықталуы қалай бағаланады?",
+    opts: [
+      "Оң токсикологиялық нәтиже ЖКО мен өлімнің себеп-салдарлық байланысын өздігінен дәлелдемейді; оны сынама алу уақытымен және клиникалық/оқиға деректерімен салыстыру қажет",
+      "Қанда алкоголь табылса, басқа жарақаттарды зерттеудің қажеті жоқ",
+      "Токсикология тек мәйіт шіріген кезде ғана дәл нәтиже береді",
+      "Биологиялық сынаманың алыну уақыты нәтижеге әсер етпейді"
+    ],
+    ans: 0,
+    exp: "Масаңдық реакция жылдамдығы мен координацияны бұзуы мүмкін, бірақ оң нәтиженің өзі себеп-салдарлық байланысты автоматты түрде дәлелдемейді."
+  },
+  {
+    q: "19. Мәйіттің өлім уақытын (давность наступления смерти) бағалауда қандай шектеу бар?",
+    opts: [
+      "Мәйіттің салқындауы, мәйіт дақтары, сіресуі және шіруі қоршаған орта, киім мен жеке факторларға тәуелді; бір ғана белгімен нақты уақытты дәл белгілеу шектеулі",
+      "Тек мәйіт сіресуіне қарап өлім уақытын минутқа дейін дәл анықтауға болады",
+      "Сыртқы температура мен киім мәйіттің салқындауына әсер етпейді",
+      "Мәйіт дақтары өлімнен кейін бірден тұрақты болып қалады"
+    ],
+    ans: 0,
+    exp: "Мәйіттік өзгерістер орта температурасы, киім (мысалы, қорғаныш киімі), қан жоғалту және басқа факторларға байланысты өзгереді."
+  },
+  {
+    q: "20. Сот-медициналық сарапшының құзыреті мен сараптамалық қорытындының шектеулеріне қатысты дұрыс тұжырым қайсы?",
+    opts: [
+      "Сарапшы жарақаттарды, механизмін және өлім себебін медициналық тұрғыдан бағалайды, бірақ құқықтық кінәні шешпейді және бір жарақатпен оқиғаның толық ретін дәлелдемейді",
+      "Сот-медициналық сарапшы ЖКО-ға кімнің құқықтық кінәлі екенін түпкілікті шешеді",
+      "Сараптамалық қорытындыда әдістердің шектеулері мен қайшылықты деректер көрсетілмейді",
+      "Бір ғана жарақат белгісі бүкіл ЖКО сценарийін толық дәлелдейді"
+    ],
+    ans: 0,
+    exp: "Медициналық сарапшы құқықтық баға бермейді, шектеулерді ашық көрсетеді және қойылған сұрақтарға ғылыми-медициналық деректер негізінде жауап береді."
+  }
+];
+
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let ratingValue = 0;
+
+function startQuiz() {
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = questions[currentIdx];
+  document.getElementById("q-counter").textContent = `Сұрақ ${currentIdx + 1} / ${questions.length}`;
+  const correctCount = userAnswers.filter((a, idx) => a === questions[idx].ans).length;
+  document.getElementById("live-score").textContent = `Дұрыс жауап: ${correctCount}`;
+  document.getElementById("progress-fill").style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+  document.getElementById("q-text").textContent = item.q;
+
+  const optsBox = document.getElementById("options-box");
+  optsBox.innerHTML = "";
+
+  const chosen = userAnswers[currentIdx];
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+    if (chosen !== null) {
+      btn.disabled = true;
+      if (idx === item.ans) btn.classList.add("correct");
+      else if (idx === chosen) btn.classList.add("wrong");
+    } else {
+      btn.onclick = () => selectAnswer(idx);
+    }
+    optsBox.appendChild(btn);
+  });
+
+  const expBox = document.getElementById("explanation-box");
+  if (chosen !== null) {
+    expBox.innerHTML = `<strong>Сараптамалық түсіндірме:</strong> ${item.exp}`;
+    expBox.style.display = "block";
+    document.getElementById("next-btn").disabled = false;
+  } else {
+    expBox.style.display = "none";
+    document.getElementById("next-btn").disabled = true;
+  }
+
+  document.getElementById("prev-btn").disabled = currentIdx === 0;
+  document.getElementById("next-btn").textContent =
+    currentIdx === questions.length - 1 ? "Нәтижені көру →" : "Келесі сұрақ →";
+}
+
+function selectAnswer(idx) {
+  userAnswers[currentIdx] = idx;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  const score = userAnswers.filter((a, idx) => a === questions[idx].ans).length;
+  const pct = Math.round((score / questions.length) * 100);
+  document.getElementById("score-display").textContent = `${score} / ${questions.length}`;
+  document.getElementById("percent-display").textContent = `Нәтиже: ${pct}%`;
+
+  let gradeText = "Қайта пысықтауды қажет етеді (оқу материалдарымен қайта танысыңыз).";
+  if (pct >= 90) gradeText = "Өте жақсы (A / 5) — материалды жоғары деңгейде меңгергенсіз.";
+  else if (pct >= 75) gradeText = "Жақсы (B / 4) — негізгі сараптамалық ұғымдарды жақсы меңгергенсіз.";
+  else if (pct >= 50) gradeText = "Қанағаттанарлық (C / 3) — кейбір бөлімдерді тереңдету қажет.";
+  document.getElementById("grade-display").textContent = gradeText;
+
+  const reviewList = document.getElementById("review-list");
+  reviewList.innerHTML = "";
+  questions.forEach((item, idx) => {
+    const uAns = userAnswers[idx];
+    const isOk = uAns === item.ans;
+    const div = document.createElement("div");
+    div.className = "review-item";
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+        <strong>${item.q}</strong>
+        <span class="${isOk ? "badge-ok" : "badge-err"}">${isOk ? "Дұрыс" : "Қате"}</span>
+      </div>
+      <div style="font-size:13.5px; margin-bottom:4px;">
+        <strong>Сіздің жауабыңыз:</strong> ${uAns !== null ? item.opts[uAns] : "Жауап берілмеген"}
+      </div>
+      ${!isOk ? `<div style="font-size:13.5px; color:#125c39; margin-bottom:4px;"><strong>Дұрыс жауап:</strong> ${item.opts[item.ans]}</div>` : ""}
+      <div style="font-size:13px; color:var(--muted);">${item.exp}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+function setRating(val) {
+  ratingValue = val;
+  document.querySelectorAll(".rate-btn").forEach((btn, i) => {
+    btn.classList.toggle("active", i + 1 === val);
+  });
+}
+
+function copyReport() {
+  const name = document.getElementById("student-name").value.trim() || "Көрсетілмеген";
+  const grp = document.getElementById("student-group").value.trim() || "Көрсетілмеген";
+  const score = userAnswers.filter((a, idx) => a === questions[idx].ans).length;
+  const pct = Math.round((score / questions.length) * 100);
+  const clearPart = document.getElementById("fb-clear").value.trim() || "Көрсетілмеген";
+  const hardPart = document.getElementById("fb-hard").value.trim() || "Көрсетілмеген";
+  const notePart = document.getElementById("fb-note").value.trim() || "Көрсетілмеген";
+
+  const report = [
+    "ПӘН: Сот медицинасы — Сот-медициналық мотоциклдік жарақат сараптамасы",
+    `Студент: ${name} | Тобы: ${grp}`,
+    `Тест нәтижесі: ${score} / ${questions.length} (${pct}%)`,
+    `Түсіну бағасы (1–5): ${ratingValue || "Бағаланбаған"}`,
+    `Ең түсінікті бөлім: ${clearPart}`,
+    `Қиындық тудырған мәселе: ${hardPart}`,
+    `Қосымша пікір: ${notePart}`
+  ].join("\n");
+
+  navigator.clipboard.writeText(report).then(() => {
+    document.getElementById("copy-status").textContent = "Есеп алмасу буферіне көшірілді!";
+  }).catch(() => {
+    document.getElementById("copy-status").textContent = "Көшіру мүмкін болмады, мәтінді қолмен көшіріңіз.";
+  });
+}
+
+function restartQuiz() {
+  currentIdx = 0;
+  userAnswers = new Array(questions.length).fill(null);
+  ratingValue = 0;
+  document.getElementById("copy-status").textContent = "";
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
